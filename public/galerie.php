@@ -404,24 +404,28 @@ $parts = $folder === ''
 
                 </a>
 
-                <div class="nom">
-                    <?= photo_e($item['name']) ?>
-                </div>
+                <div class="media-infos">
 
-                <?php if ($timestamp !== null): ?>
-
-                    <div class="date-prise-vue">
-                        <?= photo_e(date('d/m/Y H:i:s', $timestamp)) ?>
+                    <div class="nom">
+                        <?= photo_e($item['name']) ?>
                     </div>
 
-                <?php endif; ?>
+                    <?php if ($timestamp !== null): ?>
 
-                <?php
-                photo_bouton_telecharger(
-                    $item['path'],
-                    $csrfToken
-                );
-                ?>
+                        <div class="date-prise-vue">
+                            <?= photo_e(date('d/m/Y H:i:s', $timestamp)) ?>
+                        </div>
+
+                    <?php endif; ?>
+
+                    <?php
+                    photo_bouton_telecharger(
+                        $item['path'],
+                        $csrfToken
+                    );
+                    ?>
+
+                </div>
 
             </div>
 
@@ -474,6 +478,8 @@ $parts = $folder === ''
     <button id="fermer">×</button>
 
     <button id="precedent">❮</button>
+
+    <div class="lightbox-loader" aria-hidden="true"></div>
 
     <img id="imageGrande" src="" alt="">
 
