@@ -86,7 +86,49 @@ document.getElementById('suivant')
 
     });
 
+const lightboxVideo = document.getElementById('lightboxVideo');
+const videoGrande = document.getElementById('videoGrande');
+
+document.querySelectorAll('[data-video]').forEach(lien => {
+
+    lien.addEventListener('click', event => {
+
+        event.preventDefault();
+
+        videoGrande.src = lien.dataset.video;
+
+        lightboxVideo.classList.add('active');
+
+        document.body.classList.add('lightbox-ouverte');
+
+        videoGrande.play().catch(() => {});
+
+    });
+
+});
+
+function fermerVideo() {
+
+    videoGrande.pause();
+
+    videoGrande.removeAttribute('src');
+
+    videoGrande.load();
+
+    lightboxVideo.classList.remove('active');
+
+    document.body.classList.remove('lightbox-ouverte');
+}
+
+document.getElementById('fermerVideo')
+    .addEventListener('click', fermerVideo);
+
 document.addEventListener('keydown', event => {
+
+    if (lightboxVideo.classList.contains('active') && event.key === 'Escape') {
+        fermerVideo();
+        return;
+    }
 
     if (!lightbox.classList.contains('active')) return;
 
