@@ -1,7 +1,7 @@
 /* GALERIE CHRONOLOGIQUE */
 
 .date-separator {
-    grid-column: 1 / -1;
+    flex: 0 0 100%;
 
     font-size: 18px;
     font-weight: 700;
@@ -48,6 +48,10 @@
 .timeline:hover,
 .timeline.active {
     opacity: 1;
+}
+
+body.lightbox-ouverte .timeline {
+    display: none;
 }
 
 .timeline input {
