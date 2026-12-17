@@ -150,6 +150,43 @@ main {
 }
 
 
+/* Message d'aide, uniquement sur écran tactile */
+
+.aide-tactile {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    margin-bottom: 15px;
+    background: #dbeafe;
+    color: #1e3a8a;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.aide-tactile span {
+    flex: 1;
+}
+
+.aide-tactile button {
+    padding: 0 6px;
+    border: none;
+    background: transparent;
+    color: inherit;
+    font-size: 20px;
+    line-height: 1;
+}
+
+@media (hover: none) {
+    .aide-tactile {
+        display: flex;
+    }
+}
+
+.aide-tactile.masquee {
+    display: none;
+}
+
 .nom {
     padding: 12px;
     font-size: 13px;
