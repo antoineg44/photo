@@ -104,13 +104,34 @@ main {
     pointer-events: none;
 }
 
-.element.media:hover .media-infos,
-.element.media:focus-within .media-infos {
+@media (hover: hover) {
+    .element.media:hover .media-infos,
+    .element.media:focus-within .media-infos {
+        opacity: 1;
+    }
+
+    .element.media:hover .form-telecharger,
+    .element.media:focus-within .form-telecharger {
+        pointer-events: auto;
+    }
+}
+
+/* Écrans tactiles : affichage après un appui long (voir app.js) */
+.element.media.infos-visibles .media-infos {
     opacity: 1;
 }
 
-.media-infos .form-telecharger {
+.element.media.infos-visibles .form-telecharger {
     pointer-events: auto;
+}
+
+.element.media {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.media-infos .form-telecharger {
     margin-top: 6px;
 }
 
@@ -128,11 +149,6 @@ main {
     font-size: 12px;
 }
 
-@media (hover: none) {
-    .media-infos {
-        opacity: 1;
-    }
-}
 
 .nom {
     padding: 12px;
