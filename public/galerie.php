@@ -42,6 +42,8 @@ function photo_bouton_telecharger(
     ?>
     <form method="POST" action="download.php" class="form-telecharger">
 
+        <input type="hidden" name="action" value="file">
+
         <input
             type="hidden"
             name="csrf_token"
@@ -382,7 +384,7 @@ $parts = $folder === ''
                     class="media-link"
                     <?= $item['type'] === 'image'
                         ? 'data-image="1"'
-                        : '' ?>
+                        : 'data-video="media.php?type=view&amp;file=' . rawurlencode($item['path']) . '"' ?>
                 >
 
                     <?php if ($item['type'] === 'image'): ?>
@@ -484,6 +486,14 @@ $parts = $folder === ''
     <img id="imageGrande" src="" alt="">
 
     <button id="suivant">❯</button>
+
+</div>
+
+<div id="lightboxVideo" class="lightbox">
+
+    <button id="fermerVideo">×</button>
+
+    <video id="videoGrande" controls playsinline></video>
 
 </div>
 
