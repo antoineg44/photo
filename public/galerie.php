@@ -105,7 +105,7 @@ $folder = (string) ($_GET['dossier'] ?? '');
 $view = $_GET['vue'] ?? 'dossiers';
 
 if (!in_array($view, ['dossiers', 'chronologique'], true)) {
-    $view = 'dossiers';
+    $view = 'chronologique';
 }
 
 $directory = photo_resolve($folder);
