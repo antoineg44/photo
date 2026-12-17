@@ -59,6 +59,7 @@ main {
     display: flex;
     flex-wrap: wrap;
     align-items: flex-start;
+    gap: 2px;
 }
 
 .element {
@@ -228,10 +229,18 @@ main {
     to { transform: rotate(360deg); }
 }
 
-#fermer {
+.lightbox video {
+    max-width: 90%;
+    max-height: 85%;
+    background: black;
+}
+
+#fermer,
+#fermerVideo {
     position: absolute;
     top: 20px;
     right: 25px;
+    z-index: 1;
     color: white;
     background: transparent;
     border: none;
