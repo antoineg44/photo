@@ -245,6 +245,13 @@ $parts = $folder === ''
 
 <main>
 
+    <!-- AIDE ÉCRANS TACTILES -->
+
+    <div id="aideTactile" class="aide-tactile">
+        <span>👆 Restez appuyé sur une photo pour afficher son nom, sa date et le bouton de téléchargement.</span>
+        <button type="button" id="fermerAideTactile" aria-label="Masquer ce message">×</button>
+    </div>
+
     <!-- SÉLECTEUR DE VUE -->
 
     <div class="view-selector">
