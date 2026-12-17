@@ -286,9 +286,6 @@ $parts = $folder === ''
 
     </nav>
 
-
-        <a href="index.php">Accueil</a>
-
         <?php $current = ''; ?>
 
         <?php foreach ($parts as $part): ?>
@@ -454,24 +451,6 @@ $parts = $folder === ''
 
 
 </main>
-
-<div class="view-selector">
-
-    <a
-        href="?vue=dossiers&amp;dossier=<?= rawurlencode($folder) ?>"
-        class="view-button <?= $view === 'dossiers' ? 'active' : '' ?>"
-    >
-        📁 Vue par dossiers
-    </a>
-
-    <a
-        href="?vue=chronologique&amp;dossier=<?= rawurlencode($folder) ?>"
-        class="view-button <?= $view === 'chronologique' ? 'active' : '' ?>"
-    >
-        📅 Vue chronologique
-    </a>
-
-</div>
 
 
 <!-- NAVIGATION CHRONOLOGIQUE -->
