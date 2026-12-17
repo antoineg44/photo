@@ -102,10 +102,10 @@ require_once __DIR__ . '/../app/includes/functions.php';
 
 $folder = (string) ($_GET['dossier'] ?? '');
 
-$view = $_GET['vue'] ?? 'dossiers';
+$view = $_GET['vue'] ?? 'chronologique';
 
 if (!in_array($view, ['dossiers', 'chronologique'], true)) {
-    $view = 'dossiers';
+    $view = 'chronologique';
 }
 
 $directory = photo_resolve($folder);
@@ -279,22 +279,6 @@ $parts = $folder === ''
             <span> / </span>
 
             <a href="?vue=<?= photo_e($view) ?>&amp;dossier=<?= rawurlencode($current) ?>">
-                <?= photo_e($part) ?>
-            </a>
-
-        <?php endforeach; ?>
-
-    </nav>
-
-        <?php $current = ''; ?>
-
-        <?php foreach ($parts as $part): ?>
-
-            <?php $current .= ($current === '' ? '' : '/') . $part; ?>
-
-            <span> / </span>
-
-            <a href="?dossier=<?= rawurlencode($current) ?>">
                 <?= photo_e($part) ?>
             </a>
 
