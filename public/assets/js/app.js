@@ -7,6 +7,20 @@ const images = Array.from(
 
 let indexImage = 0;
 
+document.querySelectorAll('.element.media img').forEach(miniature => {
+
+    const marquerChargee = () =>
+        miniature.closest('.element.media').classList.add('charge');
+
+    if (miniature.complete) {
+        marquerChargee();
+    } else {
+        miniature.addEventListener('load', marquerChargee);
+        miniature.addEventListener('error', marquerChargee);
+    }
+
+});
+
 function afficherImage(index) {
 
     if (!images.length) return;
@@ -15,10 +29,24 @@ function afficherImage(index) {
         index + images.length
     ) % images.length;
 
+    lightbox.classList.add('active', 'loading');
+
+    document.body.classList.add('lightbox-ouverte');
+
     imageGrande.src = images[indexImage].href;
 
-    lightbox.classList.add('active');
+    // Image déjà en cache : l'événement load peut ne pas se déclencher
+    if (imageGrande.complete && imageGrande.naturalWidth) {
+        lightbox.classList.remove('loading');
+    }
 }
+
+function finChargement() {
+    lightbox.classList.remove('loading');
+}
+
+imageGrande.addEventListener('load', finChargement);
+imageGrande.addEventListener('error', finChargement);
 
 images.forEach((image, index) => {
 
@@ -32,14 +60,17 @@ images.forEach((image, index) => {
 
 });
 
+function fermerLightbox() {
+
+    lightbox.classList.remove('active', 'loading');
+
+    document.body.classList.remove('lightbox-ouverte');
+
+    imageGrande.src = '';
+}
+
 document.getElementById('fermer')
-    .addEventListener('click', () => {
-
-        lightbox.classList.remove('active');
-
-        imageGrande.src = '';
-
-    });
+    .addEventListener('click', fermerLightbox);
 
 document.getElementById('precedent')
     .addEventListener('click', () => {
@@ -60,8 +91,7 @@ document.addEventListener('keydown', event => {
     if (!lightbox.classList.contains('active')) return;
 
     if (event.key === 'Escape') {
-        lightbox.classList.remove('active');
-        imageGrande.src = '';
+        fermerLightbox();
     }
 
     if (event.key === 'ArrowLeft') {
