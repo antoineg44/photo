@@ -7,6 +7,30 @@ const images = Array.from(
 
 let indexImage = 0;
 
+/* Message d'aide tactile : masquable, mémorisé dans le navigateur */
+
+const aideTactile = document.getElementById('aideTactile');
+
+if (aideTactile) {
+
+    try {
+        if (localStorage.getItem('aideTactileMasquee') === '1') {
+            aideTactile.classList.add('masquee');
+        }
+    } catch (e) {}
+
+    document.getElementById('fermerAideTactile')
+        .addEventListener('click', () => {
+
+            aideTactile.classList.add('masquee');
+
+            try {
+                localStorage.setItem('aideTactileMasquee', '1');
+            } catch (e) {}
+
+        });
+}
+
 /* Appui long sur écran tactile : affiche nom, date et bouton de téléchargement */
 
 const DUREE_APPUI_LONG = 500;
