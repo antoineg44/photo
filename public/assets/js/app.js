@@ -7,6 +7,81 @@ const images = Array.from(
 
 let indexImage = 0;
 
+/* Appui long sur écran tactile : affiche nom, date et bouton de téléchargement */
+
+const DUREE_APPUI_LONG = 500;
+
+document.querySelectorAll('.element.media').forEach(element => {
+
+    let minuteur = null;
+    let appuiLong = false;
+    let departX = 0;
+    let departY = 0;
+
+    const annuler = () => {
+        clearTimeout(minuteur);
+        minuteur = null;
+    };
+
+    element.addEventListener('touchstart', event => {
+
+        appuiLong = false;
+        departX = event.touches[0].clientX;
+        departY = event.touches[0].clientY;
+
+        annuler();
+
+        minuteur = setTimeout(() => {
+            appuiLong = true;
+            element.classList.add('infos-visibles');
+        }, DUREE_APPUI_LONG);
+
+    }, { passive: true });
+
+    element.addEventListener('touchmove', event => {
+
+        const dx = event.touches[0].clientX - departX;
+        const dy = event.touches[0].clientY - departY;
+
+        if (Math.hypot(dx, dy) > 10) {
+            annuler();
+        }
+
+    }, { passive: true });
+
+    element.addEventListener('touchend', annuler);
+    element.addEventListener('touchcancel', annuler);
+
+    element.addEventListener('contextmenu', event => {
+        if (event.target.closest('.media-link')) {
+            event.preventDefault();
+        }
+    });
+
+    // Empêche l'ouverture de la photo/vidéo à la fin d'un appui long
+    element.addEventListener('click', event => {
+
+        if (appuiLong && event.target.closest('.media-link')) {
+            event.preventDefault();
+            event.stopPropagation();
+        }
+
+        appuiLong = false;
+
+    }, true);
+
+});
+
+document.addEventListener('touchstart', event => {
+
+    document.querySelectorAll('.element.media.infos-visibles').forEach(element => {
+        if (!element.contains(event.target)) {
+            element.classList.remove('infos-visibles');
+        }
+    });
+
+}, { passive: true });
+
 document.querySelectorAll('.element.media img').forEach(miniature => {
 
     const marquerChargee = () =>
